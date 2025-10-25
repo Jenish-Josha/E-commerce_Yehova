@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yehova Mart — Dresses, Dairy & Chocolates</title>
+  <meta name="description" content="Yehova Mart - Men, Women, Kids dresses, dairy products & chocolates." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">YM</div>
+        <div>
+          <h1>Yehova Mart</h1>
+          <p class="tag">Men, Women, Kids — Dairy & Chocolates</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <input id="search" class="search" placeholder="Search products, e.g. 'tshirt'" />
+        <select id="sort" class="select">
+          <option value="popular">Sort: Popular</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+        </select>
+        <button id="cartBtn" class="cart-btn">Cart <span id="cartCount" class="cart-count">0</span></button>
+      </div>
+    </header>
+
+    <main class="main">
+      <aside>
+        <div class="filter-group">
+          <h3>Categories</h3>
+          <div class="checkbox"><input type="checkbox" class="cat" value="Men" id="c1"><label for="c1">Men</label></div>
+          <div class="checkbox"><input type="checkbox" class="cat" value="Women" id="c2"><label for="c2">Women</label></div>
+          <div class="checkbox"><input type="checkbox" class="cat" value="Kids" id="c3"><label for="c3">Kids</label></div>
+          <div class="checkbox"><input type="checkbox" class="cat" value="Dairy" id="c4"><label for="c4">Dairy</label></div>
+          <div class="checkbox"><input type="checkbox" class="cat" value="Chocolates" id="c5"><label for="c5">Chocolates</label></div>
+        </div>
+
+        <div class="filter-group">
+          <h3>Price range</h3>
+          <div class="checkbox"><input type="radio" name="price" value="all" id="p0" checked><label for="p0">All</label></div>
+          <div class="checkbox"><input type="radio" name="price" value="0-499" id="p1"><label for="p1">₹0 — ₹499</label></div>
+          <div class="checkbox"><input type="radio" name="price" value="500-1499" id="p2"><label for="p2">₹500 — ₹1499</label></div>
+          <div class="checkbox"><input type="radio" name="price" value="1500+" id="p3"><label for="p3">₹1500+</label></div>
+        </div>
+
+        <div class="filter-group">
+          <h3>Quick actions</h3>
+          <button id="clearFilters" class="btn info">Clear filters</button>
+        </div>
+      </aside>
+
+      <section>
+        <div class="toolbar">
+          <div><strong id="resultCount">0</strong> products</div>
+          <div class="muted">Free delivery above ₹999</div>
+        </div>
+
+        <div id="productGrid" class="grid">
+          <!-- Products injected here -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Cart drawer -->
+    <aside id="cartDrawer" class="drawer" aria-hidden="true">
+      <h3>Your cart</h3>
+      <div id="cartItems"></div>
+      <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div class="muted">Total</div>
+          <div id="cartTotal" style="font-weight:800;font-size:18px">₹0</div>
+        </div>
+        <button id="checkoutBtn" class="checkout">Checkout</button>
+      </div>
+    </aside>
+
+    <!-- Modal -->
+    <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+      <div class="modal">
+        <h3 id="modalTitle">Checkout</h3>
+        <p id="modalBody">This is a demo checkout. In a real store you'd integrate a payment gateway and order API.</p>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+          <button id="closeModal" class="btn info">Close</button>
+          <button id="confirmOrder" class="btn add">Place Order</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      © <span id="year"></span> Yehova Mart · Demo store · Built with ❤️
+    </footer>
+    <!-- Lightbox -->
+<div id="lightbox" class="lightbox">
+  <img id="lightboxImg" src="" alt="Product preview" />
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
